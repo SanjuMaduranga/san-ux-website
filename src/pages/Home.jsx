@@ -1,83 +1,39 @@
-import React from "react";
+import { ArrowRight, Code2, Layers3, Palette, Sparkles, MonitorDown, ShieldCheck } from "lucide-react";
 import { Link } from "react-router-dom";
-import { PrimaryButton, SecondaryButton } from "../components/buttons";
-
 import ParticleNetwork from "../components/ParticleNetwork";
 import CTA from "../components/CTA";
-import Contact from "../pages/Contact";
 import Tesmonials from "../components/Tesmonials";
+import services from "../data/services";
 
-const Home = () => {
-  return (
-    <div className="relative w-full min-h-screen text-white font-body bg-darkbg overflow-hidden">
+const serviceIcons = [Code2, Palette, Sparkles, Layers3];
 
-      {/* ===== Hero Section ===== */}
-      <section className="relative w-full h-screen flex flex-col items-center justify-center text-center overflow-hidden">
-        {/* Background Video */}
-        <video
-          src="/assets/animation.mp4"
-          autoPlay
-          loop
-          muted
-          className="absolute inset-0 w-full h-full object-cover opacity-50"
-        />
+export default function Home() {
+  return <div className="overflow-hidden bg-[#090b12] text-white">
+    <section className="relative flex min-h-[660px] items-center justify-center overflow-hidden px-5 py-28 text-center sm:px-8 lg:min-h-[760px]">
+      <video src="/assets/animation.mp4" autoPlay loop muted playsInline aria-hidden="true" className="absolute inset-0 h-full w-full object-cover opacity-30"/>
+      <div className="absolute inset-0 bg-gradient-to-b from-[#090b12]/60 via-[#090b12]/65 to-[#090b12]"/>
+      <div className="absolute -left-32 top-20 h-80 w-80 rounded-full bg-blue-600/20 blur-[110px]"/><div className="absolute -right-24 top-32 h-96 w-96 rounded-full bg-purple-600/20 blur-[120px]"/>
+      <ParticleNetwork dotCount={34}/>
+      <div className="relative z-10 mx-auto max-w-5xl">
+        <div className="mx-auto inline-flex items-center gap-2 rounded-full border border-blue-300/20 bg-blue-300/[0.08] px-4 py-2 text-xs font-semibold tracking-[0.15em] text-blue-200"><span className="h-1.5 w-1.5 rounded-full bg-blue-300"/> INDEPENDENT DIGITAL STUDIO</div>
+        <h1 className="mt-8 text-5xl font-bold leading-[1.08] tracking-tight sm:text-6xl md:text-7xl">Ideas into <span className="bg-gradient-to-r from-blue-300 via-indigo-300 to-purple-300 bg-clip-text text-transparent">digital impact.</span></h1>
+        <p className="mx-auto mt-7 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">SAN UX creates modern websites, custom software, and thoughtful digital experiences that help people and businesses move forward.</p>
+        <div className="mt-9 flex flex-wrap justify-center gap-3"><Link to="/services" className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-slate-950 transition hover:bg-blue-100">Explore services <ArrowRight size={16}/></Link><Link to="/applications" className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.05] px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10">Explore applications <MonitorDown size={16}/></Link></div>
+        <div className="mt-16 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-xs text-slate-400"><span className="flex items-center gap-2"><Code2 size={15} className="text-blue-300"/> Web & software development</span><span className="flex items-center gap-2"><Palette size={15} className="text-blue-300"/> Design-led experiences</span><span className="flex items-center gap-2"><ShieldCheck size={15} className="text-blue-300"/> Independent development</span></div>
+      </div>
+    </section>
 
-        {/* Dark Overlay */}
-        <div className="absolute inset-0 bg-darkbg/60"></div>
+    <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8"><div className="max-w-2xl"><p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-300">What we do</p><h2 className="mt-4 text-3xl font-bold sm:text-4xl">Technology shaped around <span className="text-slate-400">real needs.</span></h2><p className="mt-4 leading-7 text-slate-400">From a first idea to a finished digital product, SAN UX brings design and development together to create useful solutions.</p></div>
+      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{services.map((service,index)=>{const Icon=serviceIcons[index]||Code2;return <Link key={service.title} to={index===0?"/services/web":index===1?"/services/uiux":index===2?"/services/ai":"/services/graphic"} className="group rounded-2xl border border-white/10 bg-white/[0.025] p-6 transition duration-300 hover:-translate-y-1 hover:border-blue-300/30 hover:bg-white/[0.05]"><div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-400/10 text-blue-300"><Icon size={21}/></div><h3 className="mt-6 text-lg font-semibold text-white">{service.title}</h3><p className="mt-3 text-sm leading-6 text-slate-400">{service.description}</p><span className="mt-6 inline-flex items-center gap-2 text-sm text-blue-300">Learn more <ArrowRight size={14} className="transition group-hover:translate-x-1"/></span></Link>})}</div>
+    </section>
 
-        {/* Particle Network */}
-        <ParticleNetwork dotCount={40} />
+    <section className="border-y border-white/[0.06] bg-[#0d111c] py-20"><div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-[.9fr_1.1fr]"><div><p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-300">Our approach</p><h2 className="mt-4 text-3xl font-bold sm:text-4xl">Small studio.<br/><span className="text-slate-400">Personal attention.</span></h2><p className="mt-5 leading-8 text-slate-400">SAN UX is an independently run technology studio focused on building practical digital solutions. Working directly with the person behind the project means clear communication, thoughtful decisions, and attention from concept to delivery.</p><Link to="/contact" className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-blue-300 hover:text-blue-200">Work with SAN UX <ArrowRight size={16}/></Link></div><div className="grid gap-4 sm:grid-cols-2"><div className="rounded-3xl border border-white/10 bg-white/[0.035] p-7"><Code2 className="text-blue-300" size={24}/><h3 className="mt-5 font-semibold">Built with purpose</h3><p className="mt-2 text-sm leading-6 text-slate-400">Solutions focused on usability, reliability, and real-world value.</p></div><div className="rounded-3xl border border-white/10 bg-white/[0.035] p-7 sm:mt-10"><Sparkles className="text-purple-300" size={24}/><h3 className="mt-5 font-semibold">Always improving</h3><p className="mt-2 text-sm leading-6 text-slate-400">Learning, refining, and exploring better ways to solve problems.</p></div></div></div></section>
 
-        {/* Hero Content */}
-        <div className="relative z-10 px-6 md:px-12">
-          <h1 className="text-4xl md:text-6xl font-heading font-bold bg-gradient-to-r from-blue-500 to-purple-600 bg-clip-text text-transparent mb-6">
-            Welcome to San UX
-          </h1>
-          <p className="text-gray-300 text-lg md:text-xl max-w-2xl mx-auto mb-8">
-            Innovating the future with modern UI/UX, AI solutions, and creative digital experiences.
-          </p>
-          <div className="flex justify-center gap-6">
-            <PrimaryButton to="/services">
-              Explore Services
-            </PrimaryButton>
-            <SecondaryButton to="/ai">
-              Explore AI Tools
-            </SecondaryButton>
-          </div>
-        </div>
-      </section>
+    <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8"><div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end"><div><p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-300">SAN UX products</p><h2 className="mt-4 text-3xl font-bold sm:text-4xl">Applications made by us.</h2><p className="mt-4 max-w-2xl leading-7 text-slate-400">Discover our own software projects, with free and open-source releases planned.</p></div><Link to="/applications" className="inline-flex items-center gap-2 text-sm font-semibold text-blue-300 hover:text-blue-200">View all applications <ArrowRight size={16}/></Link></div>
+      <div className="mt-10 overflow-hidden rounded-[28px] border border-white/10 bg-gradient-to-br from-[#151c2e] to-[#0d111b]"><div className="grid lg:grid-cols-[1fr_1fr]"><div className="flex min-h-[280px] items-center justify-center bg-[radial-gradient(ellipse_at_center,rgba(59,130,246,.22),transparent_65%)] p-8"><div className="w-full max-w-sm rounded-2xl border border-white/15 bg-[#0a1020]/90 p-5 shadow-2xl"><div className="flex items-center gap-2 border-b border-white/10 pb-4"><span className="h-2 w-2 rounded-full bg-rose-400"/><span className="h-2 w-2 rounded-full bg-amber-300"/><span className="h-2 w-2 rounded-full bg-emerald-400"/><span className="ml-2 text-[10px] tracking-widest text-slate-500">SAN UX POS</span></div><div className="mt-5 grid grid-cols-2 gap-3"><div className="h-20 rounded-xl border border-white/10 bg-white/[0.04] p-3"><div className="h-2 w-12 rounded bg-blue-300/60"/><div className="mt-5 h-2 w-20 rounded bg-slate-700"/></div><div className="h-20 rounded-xl border border-white/10 bg-white/[0.04] p-3"><div className="h-2 w-12 rounded bg-purple-300/60"/><div className="mt-5 h-2 w-16 rounded bg-slate-700"/></div></div><div className="mt-3 h-9 rounded-lg bg-gradient-to-r from-blue-500 to-indigo-500"/></div></div><div className="p-8 sm:p-10 lg:p-12"><div className="flex flex-wrap gap-2 text-xs"><span className="rounded-full bg-white/10 px-3 py-1.5 text-slate-300">Desktop application</span><span className="rounded-full bg-emerald-300/10 px-3 py-1.5 text-emerald-200">Open-source release planned</span></div><h3 className="mt-6 text-3xl font-bold">SAN UX POS</h3><p className="mt-4 max-w-lg leading-7 text-slate-400">A desktop point-of-sale application developed with Electron and JavaScript, intended for Windows 10 and 11.</p><div className="mt-7 flex flex-wrap items-center gap-4"><Link to="/applications/pos" className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-slate-950 hover:bg-blue-100">View product <ArrowRight size={15}/></Link><span className="text-xs text-slate-500">Public download coming soon</span></div></div></div></div>
+    </section>
 
-      {/* ===== About Us Section ===== */}
-      <section className="relative max-w-7xl mx-auto px-6 md:px-12 py-20">
-        <div className="relative bg-darkbg/80 backdrop-blur-md rounded-2xl p-8 md:p-16 overflow-hidden shadow-xl">
-          {/* Particle Network */}
-          <ParticleNetwork dotCount={20} />
-
-          <h2 className="text-3xl md:text-4xl font-heading font-bold mb-6">
-            About Us
-          </h2>
-          <p className="text-gray-300 text-lg md:text-xl leading-relaxed">
-            At San UX, we blend creativity and technology to craft unique digital experiences.
-            From futuristic UI/UX designs to AI-powered solutions, our mission is to help your business
-            thrive in the digital age. Our team of innovators constantly pushes the boundaries of design
-            and technology to deliver results that inspire and engage.
-          </p>
-        </div>
-      </section>
-
-      {/* ===== CTA Section ===== */}
-      <CTA
-        title="Ready to Elevate Your Digital Experience?"
-        description="Partner with San UX and transform your ideas into futuristic, innovative solutions."
-        buttonText="Get Started"
-        buttonLink="/services"
-      />
-
-      <Tesmonials />
-      <Contact />
-      
-    </div>
-  );
-};
-
-export default Home;
+    <section className="mx-auto max-w-7xl px-5 sm:px-8"><CTA title="Have an idea? Let's make it happen." description="Tell us what you're looking to build. We'll work with you to shape a practical digital solution." buttonText="Start a conversation" buttonLink="/contact" secondaryText="Explore applications" secondaryLink="/applications"/></section>
+    <div className="mx-auto max-w-7xl px-5 sm:px-8"><Tesmonials/></div>
+  </div>;
+}

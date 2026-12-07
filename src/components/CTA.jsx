@@ -1,26 +1,10 @@
-import React from "react";
-
+import { ArrowRight } from "lucide-react";
 import { PrimaryButton, SecondaryButton } from "./buttons";
 
-const CTA = () => {
-  return (
-    <section className="w-full bg-gradient-to-br from-blue-600 to-purple-600 rounded-xl p-12 my-16 mx-auto max-w-7xl text-center shadow-2xl">
-      <h2 className="text-3xl md:text-4xl font-heading font-bold text-white mb-4">
-        Ready to Transform Your Digital Experience?
-      </h2>
-      <p className="text-gray-200 text-lg md:text-xl mb-8 font-body">
-        Let's build something amazing together. Contact us and start your project today!
-      </p>
-      <div className="flex flex-col md:flex-row justify-center gap-4">
-        <SecondaryButton to="/contact">
-          Get Started
-        </SecondaryButton>
-        <SecondaryButton to="/portfolio">
-          View Portfolio
-        </SecondaryButton>
-      </div>
-    </section>
-  );
-};
-
-export default CTA; 
+export default function CTA({ title = "Ready to build something meaningful?", description = "Tell us about your idea and let's make it real.", buttonText = "Get Started", buttonLink = "/contact", secondaryText, secondaryLink }) {
+  return <section className="mx-auto my-16 w-[calc(100%-2.5rem)] max-w-7xl overflow-hidden rounded-[28px] border border-white/10 bg-[radial-gradient(ellipse_at_top_left,rgba(59,130,246,.28),transparent_55%),linear-gradient(120deg,#151a2a,#11121b)] px-6 py-14 text-center shadow-2xl sm:px-12 md:py-20">
+    <h2 className="mx-auto max-w-3xl text-3xl font-bold tracking-tight text-white md:text-4xl">{title}</h2>
+    <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-slate-300 md:text-lg">{description}</p>
+    <div className="mt-8 flex flex-wrap justify-center gap-3"><PrimaryButton to={buttonLink}>{buttonText} <ArrowRight size={16}/></PrimaryButton>{secondaryText && <SecondaryButton to={secondaryLink || "/applications"}>{secondaryText}</SecondaryButton>}</div>
+  </section>;
+}

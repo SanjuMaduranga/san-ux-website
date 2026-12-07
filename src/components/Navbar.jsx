@@ -1,175 +1,67 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
+import { Menu, X, ChevronDown, ArrowUpRight } from "lucide-react";
+import { PrimaryButton } from "./buttons";
 
-import { PrimaryButton } from "../components/buttons";
-
-const navLinks = [
-  { name: "Home", href: "/" },
-  { 
-    name: "Services", 
-    href: "/services",
-    subMenu: [
-      { name: "Web Development", href: "/services/web" },
-      { name: "UI/UX Design", href: "/services/uiux" },
-      { name: "AI Related", href: "/services/ai" },
-      { name: "Graphic Design", href: "/services/graphic" },
-    ]
-  },
-  { name: "AI Tools", href: "/ai" },
-  { name: "Contact", href: "/contact" },
+const serviceLinks = [
+  { name: "Web Development", href: "/services/web" },
+  { name: "UI/UX Design", href: "/services/uiux" },
+  { name: "AI Solutions", href: "/services/ai" },
+  { name: "Graphic Design", href: "/services/graphic" },
 ];
 
-const Navbar = () => {
+const linkClass = ({ isActive }) =>
+  `text-sm transition-colors ${isActive ? "text-blue-300" : "text-slate-300 hover:text-white"}`;
+
+export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
 
+  const closeMenu = () => {
+    setIsOpen(false);
+    setServicesOpen(false);
+  };
+
   return (
-    <header className="w-full fixed top-0 left-0 z-50 bg-darkbg/90 backdrop-blur-md shadow-lg">
-      <div className="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center h-20 relative">
-        
-        {/* Logo */}
-        <a href="/" className="block">
-         <img src="/assets/logo0.png" alt="San UX Logo" className="h-10 w-auto" /> 
-        </a>
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/[0.07] bg-[#090b12]/85 backdrop-blur-xl">
+      <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-5 sm:px-8">
+        <Link to="/" onClick={closeMenu} aria-label="SAN UX home" className="shrink-0">
+          <img src="/assets/logo0.png" alt="SAN UX" className="h-10 w-auto object-contain" />
+        </Link>
 
-        {/* Desktop Links */}
-        <nav className="hidden md:flex items-center space-x-6 absolute left-1/2 transform -translate-x-1/2">
-          {navLinks.map((link) => (
-            <div key={link.name} className="relative">
-              {!link.subMenu ? (
-                <a
-                  href={link.href}
-                  className="text-sm font-body text-white hover:text-blue-400 transition-colors duration-200 px-2 py-1"
-                >
-                  {link.name}
-                </a>
-              ) : (
-                <>
-                  {/* Services Button  */}
-                  <button
-                    onMouseEnter={() => setServicesOpen(true)}
-                    onMouseLeave={() => setServicesOpen(false)}
-                    className="text-sm font-body text-white hover:text-blue-400 px-3 py-1 flex items-center gap-1 transition-colors duration-200"
-                  >
-                    Services
-                    <svg
-                      className="w-3 h-3 mt-0.5"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth="2"
-                        d="M19 9l-7 7-7-7"
-                      />
-                    </svg>
-                  </button>
-
-                  {/* Dropdown */}
-                  {servicesOpen && (
-                    <div
-                      onMouseEnter={() => setServicesOpen(true)}
-                      onMouseLeave={() => setServicesOpen(false)}
-                      className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-48 bg-darkbg/95 rounded-xl shadow-2xl py-3"
-                    >
-                      {link.subMenu.map((sub) => (
-                        <a
-                          key={sub.name}
-                          href={sub.href}
-                          className="block px-4 py-2.5 text-sm text-white hover:text-blue-400 hover:bg-gray-800/50 transition-all duration-200"
-                        >
-                          {sub.name}
-                        </a>
-                      ))}
-                    </div>
-                  )}
-                </>
-              )}
+        <nav className="hidden items-center gap-8 md:flex" aria-label="Main navigation">
+          <NavLink to="/" end className={linkClass}>Home</NavLink>
+          <div className="group relative py-6">
+            <button className="flex items-center gap-1.5 text-sm text-slate-300 transition-colors hover:text-white" aria-haspopup="true">
+              Services <ChevronDown size={14} />
+            </button>
+            <div className="invisible absolute left-1/2 top-[62px] w-56 -translate-x-1/2 translate-y-2 rounded-2xl border border-white/10 bg-[#111522] p-2 opacity-0 shadow-2xl transition-all group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+              {serviceLinks.map((item) => <Link key={item.href} to={item.href} className="block rounded-xl px-3 py-2.5 text-sm text-slate-300 hover:bg-white/[0.06] hover:text-white">{item.name}</Link>)}
+              <Link to="/services" className="mt-1 flex items-center justify-between border-t border-white/10 px-3 pt-3 text-sm text-blue-300">All services <ArrowUpRight size={14} /></Link>
             </div>
-          ))}
+          </div>
+          <NavLink to="/applications" className={linkClass}>Applications</NavLink>
+          <NavLink to="/ai" className={linkClass}>AI Tools</NavLink>
+          <NavLink to="/contact" className={linkClass}>Contact</NavLink>
         </nav>
 
-        {/* Get Started Button - Always Right */}
-        <div className="ml-auto">
-          <PrimaryButton to="/contact">
-            Get Started
-          </PrimaryButton>
-        </div>
-
-        {/* Mobile Menu Button */}
-        <div className="md:hidden flex items-center ml-4">
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="text-white hover:text-blue-400 p-1"
-          >
-            {isOpen ? (
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            ) : (
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 8h16M4 16h16" />
-              </svg>
-            )}
-          </button>
-        </div>
+        <div className="hidden md:block"><PrimaryButton to="/contact" className="!rounded-full !px-5 !py-2.5 !text-sm">Start a project <ArrowUpRight size={15} /></PrimaryButton></div>
+        <button type="button" onClick={() => setIsOpen(!isOpen)} className="rounded-lg border border-white/10 p-2 text-white md:hidden" aria-label={isOpen ? "Close menu" : "Open menu"} aria-expanded={isOpen}>
+          {isOpen ? <X size={21} /> : <Menu size={21} />}
+        </button>
       </div>
 
-      {/* Mobile Menu */}
-      {isOpen && (
-        <div className="md:hidden bg-darkbg/95 backdrop-blur-lg shadow-xl">
-          <nav className="flex flex-col space-y-3 px-6 py-8">
-            {navLinks.map((link) => (
-              <div key={link.name} className="flex flex-col">
-                {!link.subMenu ? (
-                  <a
-                    href={link.href}
-                    className="text-sm font-body text-white hover:text-blue-400 py-2 px-2 transition-colors duration-200"
-                    onClick={() => setIsOpen(false)}
-                  >
-                    {link.name}
-                  </a>
-                ) : (
-                  <>
-                    <button
-                      onClick={() => setServicesOpen(!servicesOpen)}
-                      className="text-sm font-body text-white flex justify-between items-center hover:text-blue-400 py-2 px-2 transition-colors duration-200"
-                    >
-                      Services
-                      <svg
-                        className={`w-4 h-4 transform ${servicesOpen ? "rotate-180" : ""} transition-transform duration-200`}
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
-                      </svg>
-                    </button>
-                    {servicesOpen && (
-                      <div className="flex flex-col pl-6 space-y-2 mt-2 bg-gray-800/30 rounded-lg py-2">
-                        {link.subMenu.map((sub) => (
-                          <a
-                            key={sub.name}
-                            href={sub.href}
-                            className="text-sm text-white hover:text-blue-400 py-1 transition-colors duration-200"
-                            onClick={() => setIsOpen(false)}
-                          >
-                            {sub.name}
-                          </a>
-                        ))}
-                      </div>
-                    )}
-                  </>
-                )}
-              </div>
-            ))}
-          </nav>
+      {isOpen && <nav className="border-t border-white/10 bg-[#090b12] px-5 py-5 md:hidden" aria-label="Mobile navigation">
+        <div className="mx-auto flex max-w-7xl flex-col gap-1">
+          <Link onClick={closeMenu} to="/" className="rounded-lg px-3 py-3 text-slate-200 hover:bg-white/5">Home</Link>
+          <button onClick={() => setServicesOpen(!servicesOpen)} className="flex items-center justify-between rounded-lg px-3 py-3 text-left text-slate-200 hover:bg-white/5">Services <ChevronDown size={16} className={servicesOpen ? "rotate-180" : ""} /></button>
+          {servicesOpen && <div className="ml-3 flex flex-col border-l border-white/10 pl-3">{serviceLinks.map((item) => <Link key={item.href} onClick={closeMenu} to={item.href} className="rounded-lg px-3 py-2.5 text-sm text-slate-400 hover:text-white">{item.name}</Link>)}<Link onClick={closeMenu} to="/services" className="px-3 py-2.5 text-sm text-blue-300">All services</Link></div>}
+          <Link onClick={closeMenu} to="/applications" className="rounded-lg px-3 py-3 text-slate-200 hover:bg-white/5">Applications</Link>
+          <Link onClick={closeMenu} to="/ai" className="rounded-lg px-3 py-3 text-slate-200 hover:bg-white/5">AI Tools</Link>
+          <Link onClick={closeMenu} to="/contact" className="rounded-lg px-3 py-3 text-slate-200 hover:bg-white/5">Contact</Link>
+          <Link to="/contact" onClick={closeMenu} className="mt-3 inline-flex items-center justify-center rounded-full bg-gradient-to-r from-blue-600 to-purple-600 px-5 py-3 text-sm font-semibold text-white">Start a project</Link>
         </div>
-      )}
+      </nav>}
     </header>
   );
-};
-
-export default Navbar;
+}
