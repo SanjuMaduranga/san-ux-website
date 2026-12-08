@@ -17,6 +17,7 @@ import applications from "../data/applications";
 // APPLICATION VISUAL
 // ==========================================
 
+
 function ApplicationVisual({ application }) {
   const iconMap = {
     pos: Monitor,
@@ -28,6 +29,7 @@ function ApplicationVisual({ application }) {
   return (
     <div className="relative flex min-h-[250px] items-center justify-center overflow-hidden border-b border-white/10 bg-[radial-gradient(ellipse_at_50%_45%,rgba(59,130,246,.20),transparent_65%)] p-8">
 
+      {/* FEATURED / CATEGORY LABEL */}
       <div className="absolute left-7 top-7 flex items-center gap-2 rounded-full border border-emerald-300/20 bg-emerald-300/10 px-3 py-1.5 text-xs text-emerald-200">
         <span className="h-1.5 w-1.5 rounded-full bg-emerald-300" />
 
@@ -36,13 +38,27 @@ function ApplicationVisual({ application }) {
           : application.category}
       </div>
 
+      {/* APPLICATION ICON */}
       <div className="relative flex h-36 w-36 flex-col items-center justify-center rounded-[32px] border border-white/15 bg-[#10182b]/90 shadow-[0_25px_80px_rgba(0,0,0,.4)] transition duration-500 group-hover:scale-105 group-hover:-translate-y-1">
 
-        <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-blue-300/20 bg-blue-400/10 text-blue-300">
-          <Icon size={34} strokeWidth={1.5} />
+        <div className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-2xl">
+
+          {application.icon ? (
+            <img
+              src={application.icon}
+              alt={`${application.name} icon`}
+              className="h-full w-full object-contain"
+              loading="lazy"
+            />
+          ) : (
+            <div className="flex h-full w-full items-center justify-center rounded-2xl border border-blue-300/20 bg-blue-400/10 text-blue-300">
+              <Icon size={38} strokeWidth={1.5} />
+            </div>
+          )}
+
         </div>
 
-        <span className="mt-4 text-sm font-bold tracking-wider text-white">
+        <span className="mt-3 text-sm font-bold tracking-wider text-white">
           SAN UX
         </span>
 
@@ -54,6 +70,7 @@ function ApplicationVisual({ application }) {
     </div>
   );
 }
+
 
 // ==========================================
 // APPLICATION CARD
